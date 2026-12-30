@@ -225,7 +225,7 @@ if(qf){
   var data={};new FormData(qf).forEach(function(v,k){data[k]=v});
   if(/(\b\d{13,19}\b|password|pin)/i.test(JSON.stringify(data))){alert(lang==="es"?"No envíe números de tarjeta, PIN ni contraseñas.":"Never send card numbers, PINs or passwords.");return}
   var ref="BBW-"+Math.random().toString(36).slice(2,10).toUpperCase();data.reference=ref;data.lang=lang;data.page=location.href;
-  var msg=document.getElementById("quoteMsg"),endpoint=window.BBW_QUOTE_ENDPOINT||"";
+  var msg=document.getElementById("quoteMsg"),endpoint=window.BBW_QUOTE_ENDPOINT||"https://script.google.com/macros/s/AKfycbw1_54uMvnY5Xp8YyKjVx12ODNN00SQjFm6HJw5PeklXhJt2DhmiMfq6FmVNrXYWjA7/exec";
   function mailto(){var body=Object.keys(data).map(function(k){return k+": "+data[k]}).join("\n");
    location.href="mailto:domain@buybottlewater.com?subject="+encodeURIComponent("BuyBottleWater inquiry "+ref)+"&body="+encodeURIComponent(body);
    msg.textContent=(lang==="es"?"Referencia ":"Reference ")+ref+(lang==="es"?". Se abrió su correo para enviar la consulta a domain@buybottlewater.com — aún no se envió nada hasta que usted lo envíe.":". Your email app opened to send the inquiry to domain@buybottlewater.com — nothing is sent until you send it.");}
