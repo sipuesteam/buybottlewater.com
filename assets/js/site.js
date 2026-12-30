@@ -25,7 +25,7 @@ document.querySelectorAll("[data-pack]").forEach(function(box){
  var img=box.querySelector("img.packImg"),cap=box.querySelector(".packCap");
  box.querySelectorAll(".chip").forEach(function(ch){ch.onclick=function(){
   box.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});ch.setAttribute("aria-pressed","true");
-  img.src="/assets/img/pack-"+ch.dataset.n+"-500ml-your-brand-bottled-water-mockup.jpg";
+  img.src="/assets/img/pack-"+ch.dataset.n+"-500ml-your-brand-bottled-water-mockup.jpg?v=8";
   img.alt=T.pack+" "+ch.dataset.n+" — "+T.mock;cap.textContent=T.pack+" "+ch.dataset.n+" · "+T.mock;
   try{localStorage.setItem("bbw-pack",ch.dataset.n)}catch(e){}
  }});
