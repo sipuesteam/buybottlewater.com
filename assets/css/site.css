@@ -59,8 +59,9 @@ details{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:
 .studioPreview{position:sticky;top:96px}@media(max-width:820px){.studioPreview{position:static}}
 .studioStage{display:flex;justify-content:center;border:1px solid #9fc6cf;border-radius:5px;padding:32px 24px;background:radial-gradient(ellipse at 50% 28%,#f4f8f9,#f4f8f9 72%)}
 .studioStage.proofDark{background:radial-gradient(ellipse at 50% 28%,#0a1628,#0a1628 72%)}
-#bottleCanvas{height:510px;width:auto;max-width:100%;filter:drop-shadow(0 25px 23px rgb(0 0 0/.35))}
-@media(max-width:560px){#bottleCanvas{height:430px}}
+#bottleCanvas,#bottleFallback{height:510px;width:auto;max-width:100%;filter:drop-shadow(0 25px 23px rgb(0 0 0/.35))}
+#bottleCanvas[hidden],#bottleFallback[hidden]{display:none}
+@media(max-width:560px){#bottleCanvas,#bottleFallback{height:430px}}
 .proofRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:12px}
 .proofToggle{display:flex;border:1.5px solid var(--muted);border-radius:5px;overflow:hidden}
 .proofToggle button{min-height:44px;padding:8px 12px;border:0;background:var(--card);color:var(--text);font-weight:700;font-size:.9rem;cursor:pointer}

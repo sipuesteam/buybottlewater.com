@@ -41,10 +41,15 @@ if(st){
  var type="ribbed",cap="#1355a1",capName="Blue",logoData="",logoIm=null,savedId="";
  var LABEL={x:20,y:460,w:530,h:370},CAP={x:166,y:8,w:238,h:164},W=570,H=1700;
  var assets={};
+ function okIm(im){return im&&im.complete&&im.naturalWidth>0}
  function loadAssets(t,cb){if(assets[t])return cb(assets[t]);
-  var names=["bottle-photo","label-shading","cap-shading"],out={},n=0;
-  names.forEach(function(k){var im=new Image();im.onload=im.onerror=function(){out[k]=im;if(++n===3){assets[t]=out;cb(out)}};
-   im.src="/assets/img/studio-"+t+"-500ml-"+k+".webp?v=6"});}
+  var names=["bottle-photo","label-shading","cap-shading"],out={},n=0,done=false;
+  function finish(){if(done)return;done=true;assets[t]=out;cb(out)}
+  setTimeout(finish,5000);
+  names.forEach(function(k){var im=new Image();
+   im.onload=function(){out[k]=im;if(++n===3)finish()};
+   im.onerror=function(){out[k]=null;if(++n===3)finish()};
+   im.src="/assets/img/studio-"+t+"-500ml-"+k+".webp?v=7"});}
  function lum(hexv){var c=[1,3,5].map(function(i){return parseInt(hexv.substr(i,2),16)/255});
   c=c.map(function(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});
   return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
@@ -56,18 +61,18 @@ if(st){
  function drawTo(x,scale){
   var a=assets[type];if(!a)return;
   x.save();x.scale(scale,scale);x.clearRect(0,0,W,H);
-  var ph=a["bottle-photo"];x.drawImage(ph,0,0,W,H);
+  var ph=a["bottle-photo"];if(okIm(ph))x.drawImage(ph,0,0,W,H);
   // cap tint clipped to cap rect, shading overlay preserves ridges
   var capLayer=document.createElement("canvas");capLayer.width=W;capLayer.height=H;
   var cx2=capLayer.getContext("2d");cx2.beginPath();cx2.rect(CAP.x-14,CAP.y-14,CAP.w+28,CAP.h+28);cx2.clip();
-  cx2.drawImage(ph,0,0,W,H);cx2.globalCompositeOperation="source-in";cx2.fillStyle=cap;cx2.fillRect(0,0,W,H);
+  if(okIm(ph))cx2.drawImage(ph,0,0,W,H);cx2.globalCompositeOperation="source-in";cx2.fillStyle=cap;cx2.fillRect(0,0,W,H);
   x.save();x.beginPath();x.rect(CAP.x-14,CAP.y-14,CAP.w+28,CAP.h+28);x.clip();
-  cx2.globalCompositeOperation="source-atop";cx2.globalAlpha=.22;cx2.drawImage(a["cap-shading"],0,0,W,H);
+  cx2.globalCompositeOperation="source-atop";cx2.globalAlpha=.22;if(okIm(a["cap-shading"]))cx2.drawImage(a["cap-shading"],0,0,W,H);
   x.globalAlpha=.95;x.drawImage(capLayer,0,0);
   x.restore();x.globalAlpha=1;x.globalCompositeOperation="source-over";
   // label base
   x.save();labelPath(x);x.clip();x.globalAlpha=1;x.globalCompositeOperation="source-over";x.fillStyle=lc.value;x.fillRect(LABEL.x-4,LABEL.y-12,LABEL.w+8,LABEL.h+24);x.fillStyle=lc.value;x.fillRect(LABEL.x-4,LABEL.y-12,LABEL.w+8,LABEL.h+24);
-  x.globalCompositeOperation="overlay";x.globalAlpha=.55;x.drawImage(a["label-shading"],0,0,W,H);
+  x.globalCompositeOperation="overlay";x.globalAlpha=.55;if(okIm(a["label-shading"]))x.drawImage(a["label-shading"],0,0,W,H);
   x.globalAlpha=1;x.globalCompositeOperation="source-over";
   var ink=inkFor(lc.value).ink,cx=W/2,name=(brand.value||"").trim().toUpperCase()||"YOUR BRAND";
   x.fillStyle=ink;x.strokeStyle=ink;x.textAlign="center";x.textBaseline="alphabetic";
@@ -100,7 +105,12 @@ if(st){
   g.addColorStop(1,"rgba(0,0,0,.28)");x.fillStyle=g;x.fillRect(LABEL.x,LABEL.y-12,LABEL.w,LABEL.h+24);
   x.restore();x.restore();
  }
- function render(){loadAssets(type,function(){drawTo(ctx,1);
+ function render(){loadAssets(type,function(){try{drawTo(ctx,1);
+   var fb=document.getElementById("bottleFallback");
+   if(fb){fb.src="/assets/img/studio-"+type+"-500ml-bottle-photo.jpg";
+    if(okIm(assets[type]["bottle-photo"])){cv.hidden=false;fb.hidden=true}
+    else{cv.hidden=true;fb.hidden=false}}
+  }catch(e){var fb2=document.getElementById("bottleFallback");if(fb2){cv.hidden=true;fb2.hidden=false}}
    var r=inkFor(lc.value),pill=document.getElementById("contrastPill");
    pill.textContent=(r.ratio>=4.5?"✓ ":"⚠ ")+(lang==="es"?"Contraste de etiqueta ":"Label contrast ")+r.ratio.toFixed(1)+":1";
    pill.classList.toggle("bad",r.ratio<4.5);
