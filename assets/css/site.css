@@ -87,3 +87,13 @@ details{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:
 .linkDanger{background:none;border:0;color:#b00020;text-decoration:underline;cursor:pointer;min-height:44px;padding:6px 0}
 .fieldErr{color:#b00020;font-weight:600;margin:6px 0 0}
 .readyList{margin:0;padding-left:18px}.readyList li{margin:6px 0}
+
+/* Bottle type selector — first control, directly under preview */
+.bottleSelect{border:0;padding:0;margin:14px 0 4px}
+.bottleSelect legend{font-weight:800;font-size:1.05rem;margin-bottom:8px;padding:0}
+.bottleSeg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bottleOpt{display:flex;align-items:center;gap:10px;min-height:68px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer;text-align:left}
+.bottleOpt img{height:54px;width:auto;flex:none;object-fit:contain;background:radial-gradient(ellipse at 50% 28%,#16324f,#0a1628 75%);border-radius:5px;padding:3px 6px}
+.bottleOpt[aria-pressed=true]{border-color:var(--cyan);outline:2px solid var(--cyan);outline-offset:1px}
+.bottleOpt[aria-pressed=true] span::after{content:" ✓";color:var(--accent)}
+@media(max-width:380px){.bottleOpt{font-size:.92rem;padding:8px}.bottleOpt img{height:46px}}

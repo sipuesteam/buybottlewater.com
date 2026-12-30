@@ -24,6 +24,9 @@
 <div class="studioGrid">
  <div class="studioPreview">
   <div class="studioStage proofDark" id="proofStage"><canvas id="bottleCanvas" width="570" height="1700" role="img" aria-label="YOUR BRAND 500 mL Ribbed bottle mockup"></canvas></div>
+  <fieldset class="bottleSelect"><legend>Choose your bottle</legend>
+   <div class="bottleSeg" role="group" aria-label="Bottle type"><button type="button" class="bottleOpt" data-bottle="ribbed" aria-pressed="true"><img src="/assets/img/studio-ribbed-500ml-bottle-photo.webp" alt="" width="570" height="1670" loading="eager"><span>Ribbed bottle</span></button><button type="button" class="bottleOpt" data-bottle="bullet" aria-pressed="false"><img src="/assets/img/studio-bullet-500ml-bottle-photo.webp" alt="" width="570" height="1702" loading="eager"><span>Bullet bottle</span></button></div>
+   <p class="note">Both are realistic photo previews — your label and cap color update on the photo. Switching keeps your design.</p></fieldset>
   <div class="proofRow">
    <div class="proofToggle" role="group" aria-label="Proof background">
     <button type="button" data-proof="light" aria-pressed="false">Light proof</button>
@@ -44,10 +47,6 @@
    <div><label>Cap color</label>
     <div class="capPresets"><button type="button" class="capPreset" data-cap="#ffffff" data-cap-name="White" aria-pressed="false"><span class="sw" style="background:#ffffff"></span>White</button><button type="button" class="capPreset" data-cap="#1355a1" data-cap-name="Blue" aria-pressed="true"><span class="sw" style="background:#1355a1"></span>Blue</button><button type="button" class="capPreset" data-cap="#c1272d" data-cap-name="Red" aria-pressed="false"><span class="sw" style="background:#c1272d"></span>Red</button><button type="button" class="capPreset" data-cap="#e75480" data-cap-name="Pink" aria-pressed="false"><span class="sw" style="background:#e75480"></span>Pink</button></div></div>
   </div>
-  <fieldset class="studioField"><legend>Bottle type</legend>
-   <div class="chips"><button type="button" class="chip" data-bottle="ribbed" aria-pressed="true">Ribbed</button>
-   <button type="button" class="chip" data-bottle="bullet" aria-pressed="false">Bullet</button></div>
-   <p class="note">Both bottle types are realistic photo previews — your label and cap color update on the photo. Switching keeps your design.</p></fieldset>
   <div>
    <label class="checkRow"><input type="checkbox" id="logoRights"> I confirm I have the right to use any logo I upload here.</label>
    <label for="logoFile">Logo (PNG, JPEG or WebP, 200,000 bytes or less)</label>

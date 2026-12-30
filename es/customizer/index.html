@@ -24,6 +24,9 @@
 <div class="studioGrid">
  <div class="studioPreview">
   <div class="studioStage proofDark" id="proofStage"><canvas id="bottleCanvas" width="570" height="1700" role="img" aria-label="Maqueta de botella de 500 mL con estrías de YOUR BRAND"></canvas></div>
+  <fieldset class="bottleSelect"><legend>Elija su botella</legend>
+   <div class="bottleSeg" role="group" aria-label="Tipo de botella"><button type="button" class="bottleOpt" data-bottle="ribbed" aria-pressed="true"><img src="/assets/img/studio-ribbed-500ml-bottle-photo.webp" alt="" width="570" height="1670" loading="eager"><span>Botella con estrías</span></button><button type="button" class="bottleOpt" data-bottle="bullet" aria-pressed="false"><img src="/assets/img/studio-bullet-500ml-bottle-photo.webp" alt="" width="570" height="1702" loading="eager"><span>Botella bullet</span></button></div>
+   <p class="note">Ambos tipos son vistas previas fotográficas realistas — su etiqueta y color de tapa se actualizan en la foto. Cambiar conserva su diseño.</p></fieldset>
   <div class="proofRow">
    <div class="proofToggle" role="group" aria-label="Fondo de prueba">
     <button type="button" data-proof="light" aria-pressed="false">Prueba clara</button>
@@ -44,10 +47,6 @@
    <div><label>Color de tapa</label>
     <div class="capPresets"><button type="button" class="capPreset" data-cap="#ffffff" data-cap-name="White" aria-pressed="false"><span class="sw" style="background:#ffffff"></span>Blanco</button><button type="button" class="capPreset" data-cap="#1355a1" data-cap-name="Blue" aria-pressed="true"><span class="sw" style="background:#1355a1"></span>Azul</button><button type="button" class="capPreset" data-cap="#c1272d" data-cap-name="Red" aria-pressed="false"><span class="sw" style="background:#c1272d"></span>Rojo</button><button type="button" class="capPreset" data-cap="#e75480" data-cap-name="Pink" aria-pressed="false"><span class="sw" style="background:#e75480"></span>Rosado</button></div></div>
   </div>
-  <fieldset class="studioField"><legend>Tipo de botella</legend>
-   <div class="chips"><button type="button" class="chip" data-bottle="ribbed" aria-pressed="true">Con estrías</button>
-   <button type="button" class="chip" data-bottle="bullet" aria-pressed="false">Bullet</button></div>
-   <p class="note">Ambos tipos de botella son vistas previas fotográficas realistas — su etiqueta y color de tapa se actualizan en la foto. Cambiar conserva su diseño.</p></fieldset>
   <div>
    <label class="checkRow"><input type="checkbox" id="logoRights"> Confirmo que tengo derecho a usar cualquier logo que suba aquí.</label>
    <label for="logoFile">Logo (PNG, JPEG o WebP, 200,000 bytes o menos)</label>
