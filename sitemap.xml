@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Launch pack only (updated 2026-12-30): EN routes at /path/ and ES routes at /es/path/ must exist on the static public front, server-rendered with matching canonical/hreflang, before submission. Portal excluded in both languages. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://buybottlewater.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/"/></url>
+  <url><loc>https://buybottlewater.com/es/</loc><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/"/></url>
+  <url><loc>https://buybottlewater.com/500ml/</loc><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/500ml/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/500ml/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/500ml/"/></url>
+  <url><loc>https://buybottlewater.com/es/500ml/</loc><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/500ml/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/500ml/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/500ml/"/></url>
+  <url><loc>https://buybottlewater.com/customizer/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/customizer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/customizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/customizer/"/></url>
+  <url><loc>https://buybottlewater.com/es/customizer/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/customizer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/customizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/customizer/"/></url>
+  <url><loc>https://buybottlewater.com/calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/calculator/"/></url>
+  <url><loc>https://buybottlewater.com/es/calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/calculator/"/></url>
+  <url><loc>https://buybottlewater.com/quote/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/quote/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/quote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/quote/"/></url>
+  <url><loc>https://buybottlewater.com/es/quote/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/quote/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/quote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/quote/"/></url>
+  <url><loc>https://buybottlewater.com/quality/</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/quality/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/quality/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/quality/"/></url>
+  <url><loc>https://buybottlewater.com/es/quality/</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/quality/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/quality/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/quality/"/></url>
+  <url><loc>https://buybottlewater.com/faq/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/faq/"/></url>
+  <url><loc>https://buybottlewater.com/es/faq/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/faq/"/></url>
+  <url><loc>https://buybottlewater.com/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/privacy/"/></url>
+  <url><loc>https://buybottlewater.com/es/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/privacy/"/></url>
+  <url><loc>https://buybottlewater.com/terms/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/terms/"/></url>
+  <url><loc>https://buybottlewater.com/es/terms/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/terms/"/></url>
+  <url><loc>https://buybottlewater.com/copyright/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/copyright/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/copyright/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/copyright/"/></url>
+  <url><loc>https://buybottlewater.com/es/copyright/</loc><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/copyright/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/copyright/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/copyright/"/></url>
+</urlset>

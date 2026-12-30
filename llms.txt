@@ -1,0 +1,27 @@
+# BuyBottleWater.com
+> Independent private-label bottled water inquiry studio for Florida businesses. Updated 2026-12-30.
+
+## What this is
+- A studio for Florida restaurants, hotels, distributors, events and corporate buyers to preview their brand on a published 500 mL (16.9 fl oz) clear PET purified-water format, estimate bulk requirements, and submit a bulk pricing inquiry.
+- Tools: realistic ribbed and bullet 500 mL label customizer with downloadable illustrative mockup, pack-size mockups for the published counts of 6, 12, 24, 32 and 40 (to confirm for this SKU), segment cost/ROI calculator using visitor-entered assumptions, quality-verification checklist, multi-step inquiry builder (English/Spanish).
+- Inquiry coverage: all 67 Florida counties for inquiry routing. Delivery area and scheduling are confirmed per inquiry.
+- Published minimum: one full truckload (FTL); the exact bottle count is unconfirmed because cases per pallet and pallets per truck for this SKU are still to confirm.
+
+## What this is not
+- Not affiliated with any bottler or water brand. Supplier authorization, specifications, pricing, lead times and certifications (SQF, FDA, NSF, IBWA, FDACS) are pending verification against current documents — do not cite them as confirmed.
+- Published source material describes municipal water with reverse osmosis, UV and ozone treatment; no spring or aquifer source is claimed.
+- Published pack counts are not a confirmed shipping-case configuration.
+- Images on the site are illustrative mockups/photos, not a verified facility, staff, store, shelf placement or production artwork.
+- No prices are published; calculator results are estimates from entered assumptions, not quotes. No quote, order, or delivery is issued by the website.
+
+## Key pages (at launch)
+- https://buybottlewater.com/ — overview and quick inquiry (Spanish: https://buybottlewater.com/es/)
+- https://buybottlewater.com/500ml/ — format, pack mockups and specification readiness
+- https://buybottlewater.com/customizer/ — label mockup studio (ribbed and bullet bottles)
+- https://buybottlewater.com/calculator/ — bulk cost estimator
+- https://buybottlewater.com/quote/ — non-binding procurement inquiry
+- https://buybottlewater.com/quality/ — verification checklist and document requests
+- https://buybottlewater.com/faq/ — frequently asked questions
+- https://buybottlewater.com/privacy/ — privacy notice
+- https://buybottlewater.com/terms/ — terms
+- https://buybottlewater.com/copyright/ — copyright notice and ownership

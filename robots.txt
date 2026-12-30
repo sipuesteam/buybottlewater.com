@@ -1,0 +1,23 @@
+# BuyBottleWater.com — launch pack, copy to domain root only at launch (updated 2026-12-30)
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /portal/
+Disallow: /es/portal
+Disallow: /es/portal/
+Disallow: /api/
+Disallow: /*?type=
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://buybottlewater.com/sitemap.xml
