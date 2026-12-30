@@ -25,7 +25,7 @@ document.querySelectorAll("[data-pack]").forEach(function(box){
  var img=box.querySelector("img.packImg"),cap=box.querySelector(".packCap");
  box.querySelectorAll(".chip").forEach(function(ch){ch.onclick=function(){
   box.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});ch.setAttribute("aria-pressed","true");
-  img.src="/assets/img/pack-"+ch.dataset.n+"-500ml-your-brand-bottled-water-mockup.jpg?v=8";
+  img.src="/assets/img/pack-"+ch.dataset.n+"-500ml-your-brand-bottled-water-mockup.webp?v=10";
   img.alt=T.pack+" "+ch.dataset.n+" — "+T.mock;cap.textContent=T.pack+" "+ch.dataset.n+" · "+T.mock;
   try{localStorage.setItem("bbw-pack",ch.dataset.n)}catch(e){}
  }});
@@ -225,7 +225,7 @@ if(qf){
   var data={};new FormData(qf).forEach(function(v,k){data[k]=v});
   if(/(\b\d{13,19}\b|password|pin)/i.test(JSON.stringify(data))){alert(lang==="es"?"No envíe números de tarjeta, PIN ni contraseñas.":"Never send card numbers, PINs or passwords.");return}
   var ref="BBW-"+Math.random().toString(36).slice(2,10).toUpperCase();data.reference=ref;data.lang=lang;data.page=location.href;
-  var msg=document.getElementById("quoteMsg"),endpoint=window.BBW_QUOTE_ENDPOINT||"https://script.google.com/macros/s/AKfycbw1_54uMvnY5Xp8YyKjVx12ODNN00SQjFm6HJw5PeklXhJt2DhmiMfq6FmVNrXYWjA7/exec";
+  var msg=document.getElementById("quoteMsg"),endpoint=window.BBW_QUOTE_ENDPOINT||"";
   function mailto(){var body=Object.keys(data).map(function(k){return k+": "+data[k]}).join("\n");
    location.href="mailto:domain@buybottlewater.com?subject="+encodeURIComponent("BuyBottleWater inquiry "+ref)+"&body="+encodeURIComponent(body);
    msg.textContent=(lang==="es"?"Referencia ":"Reference ")+ref+(lang==="es"?". Se abrió su correo para enviar la consulta a domain@buybottlewater.com — aún no se envió nada hasta que usted lo envíe.":". Your email app opened to send the inquiry to domain@buybottlewater.com — nothing is sent until you send it.");}
@@ -233,6 +233,31 @@ if(qf){
   msg.textContent=lang==="es"?"Enviando…":"Sending…";
   fetch(endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)})
    .then(function(){msg.textContent=(lang==="es"?"Consulta recibida. Referencia ":"Inquiry received. Reference ")+ref+(lang==="es"?". Esto no es una cotización ni una orden.":". This is not a quote or an order.");qf.reset()})
+   .catch(mailto);
+ });
+}
+
+// partner form (bottling / shipping companies)
+var pf=document.getElementById("partnerForm");
+if(pf){
+ var typeSel=document.getElementById("p-type");
+ function togglePartner(){var t=typeSel.value;
+  var b=document.getElementById("partnerBottling"),sh=document.getElementById("partnerShipping");
+  if(b)b.hidden=(t==="shipping"); if(sh)sh.hidden=(t==="bottling");}
+ typeSel.addEventListener("change",togglePartner);togglePartner();
+ pf.addEventListener("submit",function(e){e.preventDefault();
+  if(document.getElementById("p-website2").value)return;
+  var data={formType:"partner"};new FormData(pf).forEach(function(v,k){if(v)data[k]=v});
+  if(/(\d{13,19}|password|pin|secret|api[_ -]?key)/i.test(JSON.stringify(data))){alert(lang==="es"?"No envíe números de tarjeta, PIN, contraseñas ni claves secretas.":"Never send card numbers, PINs, passwords or secret keys.");return}
+  var ref="BBW-P-"+Math.random().toString(36).slice(2,10).toUpperCase();data.reference=ref;data.lang=lang;data.page=location.href;
+  var msg=document.getElementById("partnerMsg"),endpoint=window.BBW_QUOTE_ENDPOINT||"";
+  function mailto(){var body=Object.keys(data).map(function(k){return k+": "+data[k]}).join("\n");
+   location.href="mailto:domain@buybottlewater.com?subject="+encodeURIComponent("BuyBottleWater partner inquiry "+ref)+"&body="+encodeURIComponent(body);
+   msg.textContent=(lang==="es"?"Referencia ":"Reference ")+ref+(lang==="es"?". Se abrió su correo para enviar la información a domain@buybottlewater.com — aún no se envió nada hasta que usted lo envíe.":". Your email app opened to send this to domain@buybottlewater.com — nothing is sent until you send it.");}
+  if(!endpoint){mailto();return}
+  msg.textContent=lang==="es"?"Enviando…":"Sending…";
+  fetch(endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)})
+   .then(function(){msg.textContent=(lang==="es"?"Información recibida. Referencia ":"Partner information received. Reference ")+ref+(lang==="es"?". Esto no es un acuerdo ni una orden; verificaremos los datos antes de cualquier compromiso.":". This is not an agreement or an order; details will be verified before any commitment.");pf.reset();togglePartner()})
    .catch(mailto);
  });
 }

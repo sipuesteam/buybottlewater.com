@@ -81,4 +81,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/copyright/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/copyright/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/copyright/"/></url>
+  <url><loc>https://buybottlewater.com/partner/</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/partner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/partner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/partner/"/></url>
+  <url><loc>https://buybottlewater.com/es/partner/</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://buybottlewater.com/partner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://buybottlewater.com/es/partner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://buybottlewater.com/partner/"/></url>
 </urlset>
