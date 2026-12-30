@@ -17,26 +17,56 @@
 <button class="iconbtn" id="themeBtn" aria-label="Theme">◐</button>
 <a class="iconbtn" style="display:inline-flex;align-items:center;padding:0 12px;text-decoration:none" href="/es/customizer/" hreflang="es">ES</a></div>
 <div class="banner">Independent studio · Supplier terms pending verification · No quote or order issued here</div></header>
-<main id="main"><div class="wrap" id="studio"><p class="eyebrow">Label Studio</p>
- <h1>See your brand on the 500 mL bottle</h1>
- <div class="two"><div><div class="studioStage"><img id="bottleImg" src="/assets/img/studio-ribbed-500ml-bottle-photo.jpg" alt="Realistic 500 mL bottle" width="900" height="1200">
- <div class="capTint" id="capTint"></div><div class="labelOverlay" id="labelOv" style="background:#0b6fa4;color:#fff">
- <img id="logoImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="display:none"><div class="bname" id="ovBrand">YOUR BRAND</div><div class="bsub" id="ovSub">PURIFIED WATER</div><div class="bsub">500 mL · 16.9 FL OZ</div></div></div>
- <p class="note">Illustrative mockup, not production artwork.</p></div>
- <div><div class="chips" role="group" aria-label="Bottle type">
- <button type="button" class="chip" data-bottle="ribbed" aria-pressed="true">Ribbed</button>
- <button type="button" class="chip" data-bottle="bullet" aria-pressed="false">Bullet</button></div>
- <label for="brandName">Brand name</label><input id="brandName" maxlength="40" value="YOUR BRAND">
- <label for="brandSub">Subtitle</label><input id="brandSub" maxlength="40" value="PURIFIED WATER">
- <label for="logoFile">Logo (PNG/JPEG/WebP, max 200 KB; confirm you hold usage rights)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
- <label for="labelColor">Label color</label><input id="labelColor" type="color" value="#0b6fa4">
- <label for="textColor">Text color</label><input id="textColor" type="color" value="#ffffff">
- <label>Cap color</label><div class="swatches">
- <button type="button" class="sw" data-cap="#1d6fd1" style="background:#1d6fd1" aria-label="Blue"></button><button type="button" class="sw" data-cap="#0e7a5f" style="background:#0e7a5f" aria-label="Emerald"></button><button type="button" class="sw" data-cap="#087e8c" style="background:#087e8c" aria-label="Ocean"></button><button type="button" class="sw" data-cap="#c9a227" style="background:#c9a227" aria-label="Gold"></button><button type="button" class="sw" data-cap="#111111" style="background:#111111" aria-label="Black"></button><button type="button" class="sw" data-cap="#ffffff" style="background:#ffffff" aria-label="White"></button></div>
- <div class="ctaRow"><button class="btn" id="downloadMock" type="button">Download PNG mockup</button>
- <button class="btn ghost" id="saveDesign" type="button">Save design</button>
- <a class="btn ghost" href="/quote/">Send design to inquiry</a></div>
- <p class="note" id="studioMsg" role="status"></p></div></div></div></main><footer class="site"><div class="wrap">
+<main id="main"><div class="wrap studioWrap" id="studio">
+<p class="eyebrow">Label Studio</p>
+<h1>Label studio</h1>
+<p class="studioSub">An illustrative mockup to start the conversation — final artwork is approved separately before production.</p>
+<div class="studioGrid">
+ <div class="studioPreview">
+  <div class="studioStage proofDark" id="proofStage"><canvas id="bottleCanvas" width="570" height="1700" role="img" aria-label="YOUR BRAND 500 mL Ribbed bottle mockup"></canvas></div>
+  <div class="proofRow">
+   <div class="proofToggle" role="group" aria-label="Proof background">
+    <button type="button" data-proof="light" aria-pressed="false">Light proof</button>
+    <button type="button" data-proof="dark" aria-pressed="true">Dark proof</button>
+   </div>
+   <span class="contrastPill" id="contrastPill">✓ Label contrast —</span>
+  </div>
+  <p class="note center">Realistic bottle preview — illustrative artwork, not production artwork.</p>
+  <p class="note center">Contrast guide: 4.5:1 is the minimum for readable label text; 7:1 or higher is preferred at real print size.</p>
+  <p class="warnBox" id="contrastWarn" hidden>⚠ Check readability at real print size, or pick a darker or lighter label color.</p>
+ </div>
+ <form class="studioForm" id="studioForm" novalidate>
+  <div><label for="brandName">Brand name</label><input id="brandName" maxlength="60" value="YOUR BRAND" autocomplete="organization"></div>
+  <div class="studioCols">
+   <div><label for="labelColor">Label color</label>
+    <div class="colorRow"><input id="labelColor" type="color" value="#0b6fae"><input id="labelHex" value="#0B6FAE" maxlength="7" aria-label="Label color hex"></div>
+    <div class="labelSwatches"><button type="button" class="labelSw" data-label="#0b6fae" style="background:#0b6fae" aria-label="#0b6fae"></button><button type="button" class="labelSw" data-label="#16b8c9" style="background:#16b8c9" aria-label="#16b8c9"></button><button type="button" class="labelSw" data-label="#087e8c" style="background:#087e8c" aria-label="#087e8c"></button><button type="button" class="labelSw" data-label="#0a1628" style="background:#0a1628" aria-label="#0a1628"></button><button type="button" class="labelSw" data-label="#ffffff" style="background:#ffffff" aria-label="#ffffff"></button><button type="button" class="labelSw" data-label="#2e7d5b" style="background:#2e7d5b" aria-label="#2e7d5b"></button><button type="button" class="labelSw" data-label="#b45309" style="background:#b45309" aria-label="#b45309"></button><button type="button" class="labelSw" data-label="#9b1c1c" style="background:#9b1c1c" aria-label="#9b1c1c"></button><button type="button" class="labelSw" data-label="#5b4a8a" style="background:#5b4a8a" aria-label="#5b4a8a"></button></div><p class="fieldErr" id="labelErr" role="alert"></p></div>
+   <div><label>Cap color</label>
+    <div class="capPresets"><button type="button" class="capPreset" data-cap="#ffffff" data-cap-name="White" aria-pressed="false"><span class="sw" style="background:#ffffff"></span>White</button><button type="button" class="capPreset" data-cap="#1355a1" data-cap-name="Blue" aria-pressed="true"><span class="sw" style="background:#1355a1"></span>Blue</button><button type="button" class="capPreset" data-cap="#c1272d" data-cap-name="Red" aria-pressed="false"><span class="sw" style="background:#c1272d"></span>Red</button><button type="button" class="capPreset" data-cap="#e75480" data-cap-name="Pink" aria-pressed="false"><span class="sw" style="background:#e75480"></span>Pink</button></div></div>
+  </div>
+  <fieldset class="studioField"><legend>Bottle type</legend>
+   <div class="chips"><button type="button" class="chip" data-bottle="ribbed" aria-pressed="true">Ribbed</button>
+   <button type="button" class="chip" data-bottle="bullet" aria-pressed="false">Bullet</button></div>
+   <p class="note">Both bottle types are realistic photo previews — your label and cap color update on the photo. Switching keeps your design.</p></fieldset>
+  <div>
+   <label class="checkRow"><input type="checkbox" id="logoRights"> I confirm I have the right to use any logo I upload here.</label>
+   <label for="logoFile">Logo (PNG, JPEG or WebP, 200,000 bytes or less)</label>
+   <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+   <button type="button" class="linkDanger" id="removeLogo" hidden>Remove logo</button>
+   <p class="fieldErr" id="logoErr" role="alert"></p></div>
+  <div class="ctaRow">
+   <button class="btn" id="saveDesign" type="submit">Save design</button>
+   <button class="btn ghost" id="downloadMock" type="button">Download mockup</button>
+   <a class="btn ghost" id="sendQuote" href="/quote/">Send design to quote</a>
+  </div>
+  <p class="warnBox">⚠ Bottle types and cap colors are illustrative previews here — availability for the 500 mL SKU is to confirm with the supplier before relying on either.</p>
+  <fieldset class="studioField card"><legend>Artwork readiness — all to confirm</legend>
+   <ul class="readyList"><li>⚠ Vector design file format the supplier accepts — to confirm</li><li>⚠ Label dimensions and bleed — to confirm</li><li>⚠ Color mode for print — to confirm</li><li>⚠ Print proof approval step — to confirm</li><li>⚠ Regulatory label elements required on the final label — to confirm</li></ul></fieldset>
+  <p class="note" id="studioMsg" role="status">“Send design to quote” saves this exact version and attaches it to your inquiry.</p>
+ </form>
+</div>
+<section id="savedDesigns" hidden><h2>Your saved designs</h2><div class="grid" id="savedGrid"></div></section>
+</div></main><footer class="site"><div class="wrap">
 <div><a class="brand" href="/"><svg class="drop" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3C12 3 5 11 5 15a7 7 0 0 0 14 0C19 11 12 3 12 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8.5 15.5c2-1.4 5-1.4 7 0"/></svg>BuyBottleWater<b>.com</b></a>
 <p>Independent studio, not affiliated with any bottler. Supplier specifications, certifications, pricing and lead times are pending verification (source material reviewed 2026-12-27); nothing here is a quote, an order, or a delivery promise.</p>
 <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/copyright/">Copyright</a></p>

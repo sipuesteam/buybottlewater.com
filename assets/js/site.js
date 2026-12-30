@@ -33,39 +33,153 @@ document.querySelectorAll("[data-pack]").forEach(function(box){
 // counties
 var COUNTIES=["Alachua","Baker","Bay","Bradford","Brevard","Broward","Calhoun","Charlotte","Citrus","Clay","Collier","Columbia","DeSoto","Dixie","Duval","Escambia","Flagler","Franklin","Gadsden","Gilchrist","Glades","Gulf","Hamilton","Hardee","Hendry","Hernando","Highlands","Hillsborough","Holmes","Indian River","Jackson","Jefferson","Lafayette","Lake","Lee","Leon","Levy","Liberty","Madison","Manatee","Marion","Martin","Miami-Dade","Monroe","Nassau","Okaloosa","Okeechobee","Orange","Osceola","Palm Beach","Pasco","Pinellas","Polk","Putnam","St. Johns","St. Lucie","Santa Rosa","Sarasota","Seminole","Sumter","Suwannee","Taylor","Union","Volusia","Wakulla","Walton","Washington"];
 document.querySelectorAll("select.county").forEach(function(s){COUNTIES.forEach(function(c){var o=document.createElement("option");o.textContent=c;o.value=c;s.appendChild(o)})});
-// studio
+// studio — canvas photo composite (Space original geometry, scaled to generated assets)
 var st=document.getElementById("studio");
 if(st){
- var img=document.getElementById("bottleImg"),ov=document.getElementById("labelOv"),capT=document.getElementById("capTint");
- var brand=document.getElementById("brandName"),sub=document.getElementById("brandSub"),lc=document.getElementById("labelColor"),tc=document.getElementById("textColor"),logoImg=document.getElementById("logoImg");
- var type="ribbed",logoData="";
- function render(){document.getElementById("ovBrand").textContent=brand.value||"YOUR BRAND";document.getElementById("ovSub").textContent=sub.value||(lang==="es"?"AGUA PURIFICADA":"PURIFIED WATER");
-  ov.style.background=lc.value;ov.style.color=tc.value;
-  img.src="/assets/img/studio-"+type+"-500ml-bottle-photo.jpg";
-  ov.style.top=type==="bullet"?"44%":"46%";capT.style.top=type==="bullet"?"2.6%":"3.2%";}
- st.querySelectorAll("[data-bottle]").forEach(function(b){b.onclick=function(){type=b.dataset.bottle;st.querySelectorAll("[data-bottle]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render()}});
- [brand,sub,lc,tc].forEach(function(el){el.addEventListener("input",render)});
- st.querySelectorAll("[data-cap]").forEach(function(b){b.onclick=function(){capT.style.background=b.dataset.cap}});
+ var cv=document.getElementById("bottleCanvas"),ctx=cv.getContext("2d");
+ var brand=document.getElementById("brandName"),lc=document.getElementById("labelColor"),hex=document.getElementById("labelHex");
+ var type="ribbed",cap="#1355a1",capName="Blue",logoData="",logoIm=null,savedId="";
+ var LABEL={x:20,y:460,w:530,h:370},CAP={x:166,y:8,w:238,h:164},W=570,H=1700;
+ var assets={};
+ function loadAssets(t,cb){if(assets[t])return cb(assets[t]);
+  var names=["bottle-photo","label-shading","cap-shading"],out={},n=0;
+  names.forEach(function(k){var im=new Image();im.onload=im.onerror=function(){out[k]=im;if(++n===3){assets[t]=out;cb(out)}};
+   im.src="/assets/img/studio-"+t+"-500ml-"+k+".webp?v=6"});}
+ function lum(hexv){var c=[1,3,5].map(function(i){return parseInt(hexv.substr(i,2),16)/255});
+  c=c.map(function(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+ function inkFor(bg){var L=lum(bg),cw=1.05/(L+0.05),cd=(L+0.05)/(lum("#0a1628")+0.05);
+  return cw>=cd?{ink:"#ffffff",ratio:cw}:{ink:"#0a1628",ratio:cd}}
+ function labelPath(x){var r=LABEL;x.beginPath();x.moveTo(r.x,r.y+8);
+  x.quadraticCurveTo(r.x+r.w/2,r.y-8,r.x+r.w,r.y+8);x.lineTo(r.x+r.w,r.y+r.h-8);
+  x.quadraticCurveTo(r.x+r.w/2,r.y+r.h+8,r.x,r.y+r.h-8);x.closePath()}
+ function drawTo(x,scale){
+  var a=assets[type];if(!a)return;
+  x.save();x.scale(scale,scale);x.clearRect(0,0,W,H);
+  var ph=a["bottle-photo"];x.drawImage(ph,0,0,W,H);
+  // cap tint clipped to cap rect, shading overlay preserves ridges
+  var capLayer=document.createElement("canvas");capLayer.width=W;capLayer.height=H;
+  var cx2=capLayer.getContext("2d");cx2.beginPath();cx2.rect(CAP.x-14,CAP.y-14,CAP.w+28,CAP.h+28);cx2.clip();
+  cx2.drawImage(ph,0,0,W,H);cx2.globalCompositeOperation="source-in";cx2.fillStyle=cap;cx2.fillRect(0,0,W,H);
+  x.save();x.beginPath();x.rect(CAP.x-14,CAP.y-14,CAP.w+28,CAP.h+28);x.clip();
+  cx2.globalCompositeOperation="source-atop";cx2.globalAlpha=.22;cx2.drawImage(a["cap-shading"],0,0,W,H);
+  x.globalAlpha=.95;x.drawImage(capLayer,0,0);
+  x.restore();x.globalAlpha=1;x.globalCompositeOperation="source-over";
+  // label base
+  x.save();labelPath(x);x.clip();x.globalAlpha=1;x.globalCompositeOperation="source-over";x.fillStyle=lc.value;x.fillRect(LABEL.x-4,LABEL.y-12,LABEL.w+8,LABEL.h+24);x.fillStyle=lc.value;x.fillRect(LABEL.x-4,LABEL.y-12,LABEL.w+8,LABEL.h+24);
+  x.globalCompositeOperation="overlay";x.globalAlpha=.55;x.drawImage(a["label-shading"],0,0,W,H);
+  x.globalAlpha=1;x.globalCompositeOperation="source-over";
+  var ink=inkFor(lc.value).ink,cx=W/2,name=(brand.value||"").trim().toUpperCase()||"YOUR BRAND";
+  x.fillStyle=ink;x.strokeStyle=ink;x.textAlign="center";x.textBaseline="alphabetic";
+  var nameY=logoIm?648:602;
+  if(logoIm){var s=Math.min(250/logoIm.width,78/logoIm.height),lw=logoIm.width*s,lh=logoIm.height*s;
+   x.drawImage(logoIm,cx-lw/2,498+(78-lh)/2,lw,lh)}
+  function fit(text,start){var size=start;x.font="800 "+size+"px Inter,system-ui,sans-serif";
+   while(size>26&&x.measureText(text).width*0.84>LABEL.w*0.88){size-=4;x.font="800 "+size+"px Inter,system-ui,sans-serif"}return size}
+  function drawName(text,y,size){x.save();x.translate(cx,y);x.scale(0.84,1);x.font="800 "+size+"px Inter,system-ui,sans-serif";x.fillText(text,0,0);x.restore()}
+  var size=fit(name,logoIm?74:98);
+  if(size<54&&name.indexOf(" ")>0){var words=name.split(/\s+/),mid=Math.ceil(words.length/2),
+    l1=words.slice(0,mid).join(" "),l2=words.slice(mid).join(" ");
+    size=Math.min(fit(l1,logoIm?66:80),fit(l2,logoIm?66:80));
+    drawName(l1,nameY-0.55*size,size);drawName(l2,nameY+0.62*size,size);
+  }else drawName(name,nameY,size);
+  if(!logoIm){x.save();x.globalAlpha=.9;x.lineWidth=5;x.lineCap="round";x.beginPath();
+   x.moveTo(cx-78,642);x.quadraticCurveTo(cx-38,622,cx+2,642);x.quadraticCurveTo(cx+42,662,cx+82,640);x.stroke();
+   x.beginPath();x.moveTo(cx-52,662);x.quadraticCurveTo(cx-16,646,cx+22,662);x.stroke();
+   x.beginPath();x.arc(cx+52,626,6,0,7);x.fill();x.restore()}
+  try{x.letterSpacing="5px"}catch(e){}
+  x.font="600 33px Inter,system-ui,sans-serif";
+  x.fillText(lang==="es"?"AGUA PURIFICADA":"PURIFIED WATER",cx,logoIm?712:716);
+  try{x.letterSpacing="0px"}catch(e){}
+  x.save();x.globalAlpha=.92;x.font="700 29px Inter,system-ui,sans-serif";
+  x.fillText("500 mL · 16.9 fl oz",cx,756);x.restore();
+  // gloss
+  var g=x.createLinearGradient(LABEL.x,0,LABEL.x+LABEL.w,0);
+  g.addColorStop(0,"rgba(0,0,0,.26)");g.addColorStop(.16,"rgba(0,0,0,0)");
+  g.addColorStop(.38,"rgba(255,255,255,.16)");g.addColorStop(.58,"rgba(255,255,255,0)");
+  g.addColorStop(1,"rgba(0,0,0,.28)");x.fillStyle=g;x.fillRect(LABEL.x,LABEL.y-12,LABEL.w,LABEL.h+24);
+  x.restore();x.restore();
+ }
+ function render(){loadAssets(type,function(){drawTo(ctx,1);
+   var r=inkFor(lc.value),pill=document.getElementById("contrastPill");
+   pill.textContent=(r.ratio>=4.5?"✓ ":"⚠ ")+(lang==="es"?"Contraste de etiqueta ":"Label contrast ")+r.ratio.toFixed(1)+":1";
+   pill.classList.toggle("bad",r.ratio<4.5);
+   document.getElementById("contrastWarn").hidden=r.ratio>=7;
+   cv.setAttribute("aria-label",(brand.value||"YOUR BRAND")+" 500 mL "+(type==="bullet"?"Bullet":(lang==="es"?"con estrías":"Ribbed"))+(lang==="es"?" maqueta de botella":" bottle mockup"));
+  })}
+ function edited(){savedId="";render()}
+ brand.addEventListener("input",edited);
+ lc.addEventListener("input",function(){hex.value=lc.value.toUpperCase();edited()});
+ hex.addEventListener("input",function(){var v=hex.value.trim();
+  if(/^#[0-9a-fA-F]{6}$/.test(v)){lc.value=v;document.getElementById("labelErr").textContent="";edited()}});
+ hex.addEventListener("blur",function(){if(!/^#[0-9a-fA-F]{6}$/.test(hex.value.trim())){
+  document.getElementById("labelErr").textContent=lang==="es"?"Use un código hexadecimal como #16B8C9.":"Use a hex code like #16B8C9.";
+  hex.value=lc.value.toUpperCase()}});
+ st.querySelectorAll(".labelSw").forEach(function(b){b.onclick=function(){lc.value=b.dataset.label;hex.value=lc.value.toUpperCase();edited()}});
+ st.querySelectorAll("[data-cap]").forEach(function(b){b.onclick=function(){cap=b.dataset.cap;capName=b.dataset.capName;
+  st.querySelectorAll("[data-cap]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});edited()}});
+ st.querySelectorAll("[data-bottle]").forEach(function(b){b.onclick=function(){type=b.dataset.bottle;
+  st.querySelectorAll("[data-bottle]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});edited()}});
+ st.querySelectorAll("[data-proof]").forEach(function(b){b.onclick=function(){
+  document.getElementById("proofStage").classList.toggle("proofDark",b.dataset.proof==="dark");
+  st.querySelectorAll("[data-proof]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})}});
+ var logoErr=document.getElementById("logoErr");
  document.getElementById("logoFile").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;
-  if(!/image\/(png|jpeg|webp)/.test(f.type)||f.size>200000){alert(lang==="es"?"Logo PNG/JPEG/WebP, máximo 200 KB.":"Logo must be PNG/JPEG/WebP, max 200 KB.");return}
-  var r=new FileReader();r.onload=function(){logoData=r.result;logoImg.src=logoData;logoImg.style.display="block"};r.readAsDataURL(f)});
- document.getElementById("saveDesign").onclick=function(){localStorage.setItem("bbw-design",JSON.stringify({type:type,brand:brand.value,sub:sub.value,lc:lc.value,tc:tc.value,cap:capT.style.background}));
-  document.getElementById("studioMsg").textContent=lang==="es"?"Diseño guardado en este navegador.":"Design saved in this browser."};
- try{var d=JSON.parse(localStorage.getItem("bbw-design")||"null");if(d){type=d.type||type;brand.value=d.brand||brand.value;sub.value=d.sub||sub.value;lc.value=d.lc||lc.value;tc.value=d.tc||tc.value;capT.style.background=d.cap||""}}catch(e){}
+  function fail(m){logoErr.textContent=m;e.target.value=""}
+  if(!document.getElementById("logoRights").checked)return fail(lang==="es"?"Confirme arriba que tiene derecho a usar este logo y luego elija el archivo de nuevo.":"Confirm above that you have the right to use this logo, then choose the file again.");
+  if(!/image\/(png|jpeg|webp)$/.test(f.type))return fail(lang==="es"?"El logo debe ser PNG, JPEG o WebP. No se aceptan SVG ni HTML.":"Logo must be PNG, JPEG or WebP. SVG and HTML files are not accepted.");
+  if(f.size>200000)return fail(lang==="es"?"El logo es demasiado grande. Use una imagen de 200,000 bytes o menos.":"Logo is too large. Use an image of 200,000 bytes or less.");
+  var r=new FileReader();r.onload=function(){var im=new Image();
+   im.onload=function(){logoData=r.result;logoIm=im;logoErr.textContent="";
+    document.getElementById("removeLogo").hidden=false;edited()};
+   im.onerror=function(){fail(lang==="es"?"No se pudo leer ese logo.":"That logo could not be read.")};
+   im.src=r.result};r.readAsDataURL(f)});
+ document.getElementById("removeLogo").onclick=function(){logoData="";logoIm=null;
+  document.getElementById("logoFile").value="";this.hidden=true;edited()};
+ function design(){return{name:brand.value.trim(),color:lc.value,cap:cap,capName:capName,shape:type,logo:logoData,lang:lang}}
+ function saveDesign(){var d=design();if(!d.name){document.getElementById("studioMsg").textContent=lang==="es"?"Primero dé un nombre a su marca.":"Give your brand a name first.";brand.focus();return null}
+  var list=[];try{list=JSON.parse(localStorage.getItem("bbw-designs")||"[]")}catch(e){}
+  d.id="d"+Date.now();list.unshift(d);list=list.slice(0,12);
+  try{localStorage.setItem("bbw-designs",JSON.stringify(list));localStorage.setItem("bbw-design",JSON.stringify(d))}catch(e){}
+  savedId=d.id;renderSaved();return d}
+ document.getElementById("studioForm").addEventListener("submit",function(e){e.preventDefault();
+  if(saveDesign())document.getElementById("studioMsg").textContent=lang==="es"?"Diseño guardado en este navegador.":"Design saved in this browser."});
+ document.getElementById("sendQuote").addEventListener("click",function(e){
+  var d=saveDesign();if(!d){e.preventDefault();return}
+  try{localStorage.setItem("bbw-attached-design",JSON.stringify(d))}catch(err){}
+  this.href=(lang==="es"?"/es/quote/":"/quote/")+"?type="+encodeURIComponent(lang==="es"?"Marca privada":"Private label")+"&bottle="+type+"&design="+encodeURIComponent(d.name)});
  document.getElementById("downloadMock").onclick=function(){
-  var c=document.createElement("canvas");c.width=900;c.height=1200;var x=c.getContext("2d");
-  var im=new Image();im.onload=function(){x.fillStyle="#fff";x.fillRect(0,0,900,1200);x.drawImage(im,90,0,720,960);
-   x.globalCompositeOperation="multiply";x.fillStyle=capT.style.background||"transparent";x.fillRect(395,58,110,44);x.globalCompositeOperation="source-over";
-   x.fillStyle=lc.value;x.beginPath();x.ellipse(450,500,165,105,0,0,7);x.fill();
-   x.fillStyle=tc.value;x.textAlign="center";x.font="900 44px system-ui";
-   var words=(brand.value||"YOUR BRAND").split(" "),line="",yy=480;
-   words.forEach(function(w){if((line+" "+w).length>14){x.fillText(line,450,yy);yy+=48;line=w}else line=line?line+" "+w:w});x.fillText(line,450,yy);
-   x.font="700 24px system-ui";x.fillText(sub.value||"PURIFIED WATER",450,yy+42);x.font="600 22px system-ui";x.fillText("500 mL · 16.9 FL OZ",450,yy+74);
-   function finish(){x.fillStyle="#43566a";x.font="20px system-ui";x.fillText(lang==="es"?"Maqueta ilustrativa — BuyBottleWater.com":"Illustrative mockup — BuyBottleWater.com",450,1130);
-    var a=document.createElement("a");a.download="buybottlewater-"+type+"-label-mockup.png";a.href=c.toDataURL("image/png");a.click()}
-   if(logoData){var li=new Image();li.onload=function(){x.drawImage(li,400,400,100,60);finish()};li.src=logoData}else finish();
-  };im.src=img.src};
- render();
+  loadAssets(type,function(){var bw=760,bh=Math.round(H*bw/W),c=document.createElement("canvas");
+   c.width=bw;c.height=bh+170;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+   var tmp=document.createElement("canvas");tmp.width=W;tmp.height=H;drawTo(tmp.getContext("2d"),1);
+   x.drawImage(tmp,0,0,bw,bh);x.textAlign="center";x.fillStyle="#43566b";
+   x.font="500 25px Inter,system-ui,sans-serif";
+   x.fillText((lang==="es"?"Etiqueta ":"Label ")+lc.value.toUpperCase()+" · "+(lang==="es"?"tapa ":"cap ")+cap.toUpperCase()+" · "+(type==="bullet"?"Bullet":(lang==="es"?"Con estrías":"Ribbed"))+(lang==="es"?" (vista previa realista) · disponibilidad por confirmar":" (realistic preview) · availability to confirm"),bw/2,c.height-92,720);
+   x.font="600 27px Inter,system-ui,sans-serif";
+   x.fillText(lang==="es"?"Maqueta ilustrativa — no arte de producción":"Illustrative mockup only — not production artwork",bw/2,c.height-44);
+   var slug=(brand.value||"brand").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"brand";
+   var a=document.createElement("a");a.download="buybottlewater-mockup-"+slug+".png";a.href=c.toDataURL("image/png");a.click();
+   document.getElementById("studioMsg").textContent=lang==="es"?"Maqueta ilustrativa descargada.":"Illustrative mockup downloaded."})};
+ function renderSaved(){var list=[];try{list=JSON.parse(localStorage.getItem("bbw-designs")||"[]")}catch(e){}
+  var sec=document.getElementById("savedDesigns"),grid=document.getElementById("savedGrid");
+  sec.hidden=!list.length;grid.innerHTML="";
+  list.forEach(function(d){var card=document.createElement("div");card.className="card";
+   card.innerHTML="<b></b><p class=note></p>";card.querySelector("b").textContent=d.name;
+   card.querySelector("p").textContent=(d.color||"").toUpperCase()+" · "+(d.shape==="bullet"?"Bullet":(lang==="es"?"Con estrías":"Ribbed"));
+   var btn=document.createElement("button");btn.type="button";btn.className="btn ghost small";
+   btn.textContent=lang==="es"?"Usar este diseño":"Use this design";
+   btn.onclick=function(){brand.value=d.name;lc.value=d.color||"#0b6fae";hex.value=lc.value.toUpperCase();
+    type=d.shape==="bullet"?"bullet":"ribbed";
+    var caps={"#ffffff":"White","#1355a1":"Blue","#c1272d":"Red","#e75480":"Pink"};
+    cap=caps[(d.cap||"").toLowerCase()]?d.cap.toLowerCase():"#1355a1";capName=caps[cap];
+    st.querySelectorAll("[data-bottle]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.bottle===type?"true":"false")});
+    st.querySelectorAll("[data-cap]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.cap===cap?"true":"false")});
+    logoData=d.logo||"";logoIm=null;
+    if(logoData){var im=new Image();im.onload=function(){logoIm=im;render()};im.src=logoData;
+     document.getElementById("removeLogo").hidden=false}
+    savedId="";render();window.scrollTo({top:0,behavior:"smooth"})};
+   card.appendChild(btn);grid.appendChild(card)})}
+ renderSaved();render();
 }
 // calculator
 var calc=document.getElementById("calc");
